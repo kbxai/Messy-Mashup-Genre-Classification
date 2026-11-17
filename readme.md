@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Live demo** | [Hugging Face Space](https://huggingface.co/spaces/24f2007692/audio-classifier-genai) (free Space; it may take a minute to wake if idle) |
+| **Live demo** | [Hugging Face Space](https://huggingface.co/spaces/24f2007692/audio-classifier-genai): upload or record a clip and see the top 5 genres and the spectrogram the model received. It runs the AST alone on CPU, not the 0.954 ensemble. The free Space may take a minute to wake. |
 | **Task** | Classify 10 music genres from noisy 30-second mashup recordings |
 | **Data** | 1,000 clean stems expanded to 10,000 synthetic noisy training clips (ESC-50 noise); 3,020 noisy test clips |
 | **Models** | ResNet-50 (ImageNet weights) and Audio Spectrogram Transformer (AudioSet weights), fine-tuned on log-mel spectrograms; 60/40 AST/ResNet-50 ensemble with test-time augmentation |
@@ -10,6 +10,8 @@
 | **Repo layout** | `notebooks/` (milestones 1-5 and the final notebook), `src/` (data generation and training notebooks), `reports/` (PDF report) |
 | **Built with** | AI coding tools (Claude Code, Google Antigravity) |
 
+
+![The demo Space classifying a public-domain jazz recording](docs/demo.png)
 
 This repository contains the code and methodology for classifying music genres from noisy audio mashups. The project addresses the distribution gap between clean training data and noisy, mixed test data in the context of audio classification.
 
@@ -60,3 +62,15 @@ To solve this, a custom data generation pipeline was created to synthesize 10,00
 *   Transformers (HuggingFace)
 *   Librosa
 *   Pandas, Numpy, Scikit-learn, Weights & Biases (for logging)
+
+## Demo app (`space/`)
+
+`space/app.py` is the Gradio app that runs on the Hugging Face Space. It loads the fine-tuned AST (`ast_model_final/`, kept on the Space because of its size), returns the top 5 genres with probabilities, and draws the log-mel spectrogram the model received (the first 10.24 seconds of the clip).
+
+```bash
+pip install -r space/requirements.txt
+# download ast_model_final/ from the Space, then:
+cd space && MODEL_DIR=../ast_model_final python app.py
+```
+
+The example clips in `space/examples/` are 12-second excerpts of United States Air Force Band recordings (public domain, via the Internet Archive).

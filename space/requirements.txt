@@ -1,0 +1,6 @@
+torch
+transformers==4.46.3
+huggingface-hub>=0.33.5,<1.0
+librosa
+numpy
+matplotlib
