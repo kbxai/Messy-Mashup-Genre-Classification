@@ -8,7 +8,6 @@
 | **Models** | ResNet-50 (ImageNet weights) and Audio Spectrogram Transformer (AudioSet weights), fine-tuned on log-mel spectrograms; 60/40 AST/ResNet-50 ensemble with test-time augmentation |
 | **Result** | Final leaderboard Macro F1 **0.954** (private IITM Deep Learning Kaggle competition; competition data is not included in this repo). Validation Macro F1 about 0.92 (ResNet-50) and about 0.96 (AST) |
 | **Repo layout** | `notebooks/` (milestones 1-5 and the final notebook), `src/` (data generation and training notebooks), `reports/` (PDF report) |
-| **Built with** | AI coding tools (Claude Code, Google Antigravity) |
 
 
 ![The demo Space classifying a public-domain jazz recording](docs/demo.png)
